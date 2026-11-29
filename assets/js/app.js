@@ -1,4 +1,24 @@
+import { loadRemoteGuide, applyRemoteGuide } from "./cloud-content.js";
+
 const STORAGE_KEY = "jinlou-guide-v1";
+const ROUTE_SESSION_KEY = "jinlou-route-display";
+
+export function loadSessionRoute() {
+  try {
+    return sessionStorage.getItem(ROUTE_SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveSessionRoute(routeId) {
+  try {
+    if (routeId) sessionStorage.setItem(ROUTE_SESSION_KEY, routeId);
+    else sessionStorage.removeItem(ROUTE_SESSION_KEY);
+  } catch {
+    // 本次页面仍可显示，只是不跨页面保留。
+  }
+}
 
 export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -13,7 +33,20 @@ export function escapeHtml(value) {
 export async function loadData() {
   const res = await fetch("content/site.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`资料加载失败（${res.status}）`);
-  return res.json();
+  const data = await res.json();
+
+  if (location.pathname.endsWith("guide.html")) {
+    try {
+      const remote = await Promise.race([
+        loadRemoteGuide(),
+        new Promise((resolve) => setTimeout(() => resolve(null), 4_000)),
+      ]);
+      if (remote) applyRemoteGuide(data, remote);
+    } catch {
+      // 后台不可用时继续使用本地资料。
+    }
+  }
+  return data;
 }
 
 export function sourceById(data, id) {

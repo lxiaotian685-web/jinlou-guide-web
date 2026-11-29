@@ -1,3 +1,5 @@
+import { loadRemoteHome, applyRemoteHome } from "./cloud-content.js";
+
 const hero = document.querySelector(".hero");
 const slides = [...document.querySelectorAll(".hero-slide")];
 const dots = [...document.querySelectorAll(".hero-dot")];
@@ -83,4 +85,5 @@ if (hero && slides.length) {
 
   setActive(0);
   start();
+  loadRemoteHome().then(applyRemoteHome).catch(() => {});
 }

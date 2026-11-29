@@ -4,8 +4,8 @@ import {
   sourceById,
   sourceLink,
   renderSourceList,
-  loadState,
-  saveState,
+  loadSessionRoute,
+  saveSessionRoute,
   showLoadError
 } from "./app.js";
 
@@ -168,14 +168,14 @@ function initMap(data) {
   const legendRoute = document.getElementById("map-legend-route");
   if (!frame || !options || !svg || !layer) return null;
 
-  let state = loadState();
+  let displayRouteId = loadSessionRoute();
   const basePins = [...frame.querySelectorAll(".map-pin")];
   const spotForSite = (siteNumber) => data.spots.find((spot) => spot.id === SITE_TO_SPOT[siteNumber]) || null;
 
   function render() {
-    const route = data.routes.find((item) => item.id === state.routeId);
+    const route = data.routes.find((item) => item.id === displayRouteId);
     options.innerHTML = data.routes.map((item) => `
-      <button class="map-route-chip ${item.id === state.routeId ? "active" : ""}" type="button" data-route="${escapeHtml(item.id)}">${escapeHtml(item.name)}</button>
+      <button class="map-route-chip ${item.id === displayRouteId ? "active" : ""}" type="button" data-route="${escapeHtml(item.id)}">${escapeHtml(item.name)}</button>
     `).join("") + `<button class="map-route-chip none ${route ? "" : "active"}" type="button" data-route="">不显示路线</button>`;
 
     if (!route) {
@@ -219,15 +219,15 @@ function initMap(data) {
   options.addEventListener("click", (event) => {
     const button = event.target.closest("[data-route]");
     if (!button) return;
-    state.routeId = button.dataset.route || null;
-    saveState(state);
+    displayRouteId = button.dataset.route || null;
+    saveSessionRoute(displayRouteId);
     render();
   });
 
   render();
   return {
     refresh() {
-      state = loadState();
+      displayRouteId = loadSessionRoute();
       render();
     }
   };
@@ -258,9 +258,6 @@ async function init() {
     window.MotionReveal?.refresh();
     const mapView = initMap(data);
     window.addEventListener("pageshow", () => mapView?.refresh());
-    window.addEventListener("storage", (event) => {
-      if (event.key === "jinlou-guide-v1") mapView?.refresh();
-    });
     scrollToHash();
     setTimeout(scrollToHash, 60);
     window.addEventListener("hashchange", () => scrollToHash());

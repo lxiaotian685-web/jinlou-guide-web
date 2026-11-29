@@ -3,6 +3,7 @@ import {
   escapeHtml,
   loadState,
   saveState,
+  saveSessionRoute,
   showLoadError
 } from "./app.js";
 
@@ -89,6 +90,7 @@ function updateCurrent() {
 function selectRoute(routeId) {
   state.routeId = routeId;
   saveState(state);
+  saveSessionRoute(routeId);
   renderRoutes();
 }
 
