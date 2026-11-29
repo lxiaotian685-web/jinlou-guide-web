@@ -3,6 +3,9 @@ import { knowledge } from "./knowledge.ts";
 const DEEPSEEK_ENDPOINT = "https://api.deepseek.com/chat/completions";
 const DEEPSEEK_SEARCH_ENDPOINT = "https://api.deepseek.com/v1/tools/search";
 const DEEPSEEK_MODEL = "deepseek-chat";
+const TC_ENV = "cloud1-d8gmw1jur6dc98110";
+const TC_API = `https://${TC_ENV}.api.tcloudbasegateway.com`;
+const TC_REMOTE_IDS = ["jinlou", "zhifangdi", "nilou", "yiyu-school", "garden", "twenty-four-odes"];
 const MAX_QUESTION_CHARS = 300;
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 20;
@@ -20,6 +23,8 @@ type Runtime = {
 const runtime = globalThis as unknown as Runtime;
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 const answerCache = new Map<string, { expiresAt: number; payload: Record<string, unknown> }>();
+const cloudContentCache = new Map<string, { expiresAt: number; payload: Record<string, unknown> }>();
+let cloudToken: { value: string; expiresAt: number; deviceId: string } | null = null;
 
 const BASE_PROMPT = [
   "你是碧江金楼景区的问答助手。本站是经碧江金楼景区同意的合作研学作品，不提供官方认证、官方指定、票务代办或预约服务。",
@@ -264,7 +269,136 @@ async function askDeepSeek(
   };
 }
 
+async function getCloudToken(force = false): Promise<{ value: string; expiresAt: number; deviceId: string }> {
+  if (!force && cloudToken && cloudToken.expiresAt > Date.now() + 60_000) return cloudToken;
+  const deviceId = cloudToken?.deviceId || crypto.randomUUID();
+  const response = await fetch(`${TC_API}/auth/v1/signin/anonymously?client_id=${TC_ENV}`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-device-id": deviceId },
+    body: "{}",
+  });
+  if (!response.ok) throw new Error("cloud auth failed");
+  const data = await response.json() as { access_token?: string; expires_in?: number };
+  if (!data?.access_token) throw new Error("cloud token missing");
+  cloudToken = {
+    value: data.access_token,
+    expiresAt: Date.now() + (Number(data.expires_in) || 3600) * 1000,
+    deviceId,
+  };
+  return cloudToken;
+}
+
+async function cloudCall(path: string): Promise<Record<string, unknown>> {
+  let token = await getCloudToken();
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await fetch(`${TC_API}/v1/functions/bijiang-api`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${token.value}`,
+        "x-device-id": token.deviceId,
+      },
+      body: JSON.stringify({ path, method: "GET", body: null, adminToken: "" }),
+    });
+    if (response.status === 401 && attempt === 0) {
+      token = await getCloudToken(true);
+      continue;
+    }
+    if (!response.ok) throw new Error("cloud function failed");
+    const data = await response.json() as {
+      result?: { ok?: boolean; response?: Record<string, unknown>; error?: unknown };
+      ok?: boolean;
+      response?: Record<string, unknown>;
+      error?: unknown;
+    };
+    const payload = data.result || data;
+    if (!payload?.ok) {
+      throw new Error(`cloud function rejected: ${JSON.stringify(payload?.error || {})}`);
+    }
+    return payload.response || {};
+  }
+  throw new Error("cloud function failed");
+}
+
+async function cloudFiles(fileIds: string[]): Promise<Record<string, string>> {
+  const ids = [...new Set(fileIds.filter((id) => typeof id === "string" && id.startsWith("cloud://")))];
+  if (!ids.length) return {};
+  const token = await getCloudToken();
+  const response = await fetch(`${TC_API}/v1/storages/get-objects-download-info`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${token.value}`,
+      "x-device-id": token.deviceId,
+    },
+    body: JSON.stringify(ids.map((cloudObjectId) => ({ cloudObjectId }))),
+  });
+  if (!response.ok) throw new Error("cloud files failed");
+  const data = await response.json() as Array<{ cloudObjectId?: string; downloadUrl?: string }>;
+  return Object.fromEntries((Array.isArray(data) ? data : []).flatMap((item) => {
+    return item.cloudObjectId && item.downloadUrl ? [[item.cloudObjectId, item.downloadUrl]] : [];
+  }));
+}
+
+async function getCloudContent(scope: string): Promise<Record<string, unknown>> {
+  const cached = cloudContentCache.get(scope);
+  if (cached && cached.expiresAt > Date.now()) return cached.payload;
+
+  let payload: Record<string, unknown>;
+  if (scope === "home") {
+    const home = await cloudCall("/home");
+    const data = home.data as { heroImages?: unknown[] } | undefined;
+    const images = (data?.heroImages || []).filter((item): item is string => typeof item === "string");
+    const files = await cloudFiles(images);
+    payload = {
+      images: images.map((image) => {
+        if (image.startsWith("cloud://")) return files[image] || "";
+        if (image.startsWith("https://")) return image;
+        return "";
+      }).filter(Boolean),
+    };
+  } else {
+    const spots = await cloudCall("/spots");
+    const narrationById: Record<string, unknown[]> = {};
+    for (let index = 0; index < TC_REMOTE_IDS.length; index += 2) {
+      const batch = TC_REMOTE_IDS.slice(index, index + 2);
+      const results = await Promise.all(
+        batch.map((id) => cloudCall(`/spots/${id}/narrations`).catch(() => null)),
+      );
+      batch.forEach((id, offset) => {
+        narrationById[id] = (results[offset]?.data as unknown[]) || [];
+      });
+    }
+    const spotData = (spots.data as Array<{ coverImage?: string }> | undefined) || [];
+    const fileIds = [
+      ...spotData.map((spot) => spot.coverImage || ""),
+      ...Object.values(narrationById).flat().map((item) => (item as { audioUrl?: string })?.audioUrl || ""),
+    ];
+    payload = {
+      spots: spotData,
+      narrationById,
+      files: await cloudFiles(fileIds),
+    };
+  }
+
+  cloudContentCache.set(scope, { expiresAt: Date.now() + 30_000, payload });
+  return payload;
+}
+
 export async function handler(request: Request): Promise<Response> {
+  const requestUrl = new URL(request.url);
+  if (request.method === "GET" && requestUrl.searchParams.get("action") === "cloud-content") {
+    const scope = requestUrl.searchParams.get("scope") || "";
+    if (scope !== "home" && scope !== "guide") {
+      return json({ ok: false, error: "invalid_scope" }, 400);
+    }
+    try {
+      return json({ ok: true, ...(await getCloudContent(scope)) }, 200, { "cache-control": "public, max-age=30" });
+    } catch {
+      return json({ ok: false, error: "cloud_unavailable" }, 503);
+    }
+  }
+
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
   }

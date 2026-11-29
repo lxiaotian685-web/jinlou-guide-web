@@ -1,7 +1,5 @@
-const ENV_ID = "cloud1-d8gmw1jur6dc98110";
-const REGION = "ap-shanghai";
+const CONTENT_API = "/functions/v1/app?action=cloud-content";
 const BASE_URL = "https://cloud1-d8gmw1jur6dc98110-1470332055.tcloudbaseapp.com";
-const SDK_URL = "https://static.cloudbase.net/cloudbase-js-sdk/3.10.1/cloudbase.full.js";
 
 export const ADMIN_URL = `${BASE_URL}/cloud-admin/?v=20260928-carousel`;
 
@@ -16,59 +14,14 @@ const REMOTE_ID = {
 
 const AUDIO_LANG = { "普通话": "zh-CN", "粤语": "yue", "英语": "en" };
 
-let appPromise = null;
-
-function loadSdk() {
-  if (window.cloudbase) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = SDK_URL;
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
-}
-
-async function getApp() {
-  if (!appPromise) {
-    appPromise = (async () => {
-      await loadSdk();
-      const app = window.cloudbase.init({ env: ENV_ID, region: REGION });
-      const auth = app.auth({ persistence: "local" });
-      if (auth.signInAnonymously) await auth.signInAnonymously();
-      else await auth.anonymousAuthProvider().signIn();
-      return app;
-    })().catch((error) => {
-      appPromise = null;
-      throw error;
-    });
-  }
-  return appPromise;
-}
-
-async function call(app, path) {
-  const response = await app.callFunction({
-    name: "bijiang-api",
-    data: { path, method: "GET", body: null, adminToken: "" },
-    parse: true,
-  });
-  if (!response?.result?.ok) throw new Error(response?.result?.error?.message || "cloud request failed");
-  return response.result.response;
-}
-
-async function resolveCloudFiles(app, fileIds) {
-  const ids = [...new Set(fileIds.filter((id) => typeof id === "string" && id.startsWith("cloud://")))];
-  if (!ids.length) return {};
-  try {
-    const result = await app.getTempFileURL({ fileList: ids });
-    return Object.fromEntries((result?.fileList || []).flatMap((file) => {
-      const url = file?.tempFileURL || file?.download_url;
-      const id = file?.fileID || file?.fileid;
-      return id && url ? [[id, url]] : [];
-    }));
-  } catch {
-    return {};
-  }
+async function fetchCloud(scope) {
+  const response = await fetch(`${CONTENT_API}&scope=${scope}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`cloud content failed (${response.status})`);
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) throw new Error("cloud content invalid");
+  const data = await response.json();
+  if (!data?.ok) throw new Error("cloud content rejected");
+  return data;
 }
 
 function remoteImage(value, files) {
@@ -76,16 +29,12 @@ function remoteImage(value, files) {
   if (!path) return "";
   if (path.startsWith("cloud://")) return files[path] || "";
   if (path.startsWith("https://")) return path;
-  if (path.startsWith("/images/")) return "";
-  return `${BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+  return "";
 }
 
 export async function loadRemoteHome() {
-  const app = await getApp();
-  const home = await call(app, "/home");
-  const images = (home?.data?.heroImages || []).filter((item) => typeof item === "string");
-  const files = await resolveCloudFiles(app, images);
-  return images.map((item) => remoteImage(item, files)).filter(Boolean);
+  const data = await fetchCloud("home");
+  return Array.isArray(data.images) ? data.images.filter((item) => typeof item === "string") : [];
 }
 
 export async function applyRemoteHome(images) {
@@ -97,20 +46,12 @@ export async function applyRemoteHome(images) {
 }
 
 export async function loadRemoteGuide() {
-  const app = await getApp();
-  const [spots, ...narrations] = await Promise.all([
-    call(app, "/spots"),
-    ...Object.values(REMOTE_ID).map((id) => call(app, `/spots/${id}/narrations`).catch(() => null)),
-  ]);
-  const narrationById = Object.fromEntries(
-    Object.values(REMOTE_ID).map((id, index) => [id, narrations[index]?.data || []])
-  );
-  const fileIds = [
-    ...(spots?.data || []).map((spot) => spot.coverImage),
-    ...Object.values(narrationById).flat().map((item) => item.audioUrl),
-  ];
-  const files = await resolveCloudFiles(app, fileIds);
-  return { spots: spots?.data || [], narrationById, files };
+  const data = await fetchCloud("guide");
+  return {
+    spots: Array.isArray(data.spots) ? data.spots : [],
+    narrationById: data.narrationById && typeof data.narrationById === "object" ? data.narrationById : {},
+    files: data.files && typeof data.files === "object" ? data.files : {},
+  };
 }
 
 export function applyRemoteGuide(data, remote) {
