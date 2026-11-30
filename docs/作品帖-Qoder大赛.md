@@ -1,12 +1,13 @@
 # 【Hack4Good】金漆木雕手记
 
-> 作品帖草稿。发布到天池赛题页论坛前，把“待填写”项换成你的真实信息；正文可直接用，截图从 `docs/screenshots/` 上传。
+> 作品帖终稿。发布到天池赛题页论坛时，正文可直接粘贴，截图从 `docs/screenshots/` 上传。
 
 ## 作品链接（Qoder Sites，公开访问）
 
 https://bijiang-jinlou-notes-yjvpd90bgny.qoder.zone
 
 - 参赛赛道：Hack4Good 技术向善
+- 参赛人：梁晓添（东莞理工学院 · 工业软件 · 大二，个人团队）
 - 访问权限：public，匿名可打开
 - 作品形式：多页网页（HTML / CSS / 原生 JavaScript + Qoder Sites 后端函数），移动优先，无需登录；DeepSeek 与景区 CloudBase 后台由服务端代理
 - 源码仓库：https://github.com/lxiaotian685-web/jinlou-guide-web
@@ -14,10 +15,10 @@ https://bijiang-jinlou-notes-yjvpd90bgny.qoder.zone
 
 ## 一、自我介绍
 
-大家好，我是 **待填写：姓名**，**待填写：学校 / 专业 / 年级**。这次参加 2026 Qoder 高校创造力大赛 · Hack4Good 技术向善赛道，作品是「金漆木雕手记」。
+大家好，我是 **梁晓添**，**东莞理工学院 / 工业软件 / 大二**。这次参加 2026 Qoder 高校创造力大赛 · Hack4Good 技术向善赛道，作品是「金漆木雕手记」。
 
 Qoder 账号：按官方核验要求通过私密入口提供，不写入公开帖。
-团队：**待填写：1 人 / 队员姓名与分工**
+团队：个人团队（1 人）
 
 ## 二、作品是什么、给谁用
 
