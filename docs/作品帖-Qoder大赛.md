@@ -108,8 +108,6 @@ Qoder 又从完整小程序仓库读取了服务配置、购票入口、电话�
 - 景区提供的购票入口，小程序链接可复制，旧版链接可直接打开；本站不代售、不收款；
 - 3 家美食 + 3 家住宿参考，配示意图；图下注明“方便商家替换照片”，作为可替换推荐位；营业与房态以平台/到店为准。
 
-Qoder 工作台会话记录见截图 17：左侧能看到 `jinlou-guide` 项目与「小程序风格网页作品」会话，右侧是本次多轮开发对话。
-
 **景区内容后台接入**
 
 站点不是另建一套后台，而是复用景区已有的 CloudBase 内容管理后台，工作人员继续用原管理口令。Qoder 新增一个 Edge Function 作为服务端代理：函数内匿名读取 CloudBase 的 `bijiang-api`，拉取景点名称/简介/封面、三语音频和首页轮播，并解析云文件临时地址；浏览器不直接接触 CloudBase，也不依赖额外的域名白名单。读取结果缓存 30 秒，接口失败自动回退本地素材。后台入口放在服务页“服务边界”下方。
@@ -168,17 +166,9 @@ Qoder 在本地做了这些验证：
 | 14 | `docs/screenshots/14-service-320.png` | 服务页推荐区 320px |
 | 15 | `docs/screenshots/15-guide-map-320.png` | 导览页手绘地图与路线点位 |
 | 16 | `docs/screenshots/16-github-commits.png` | GitHub 公开提交记录（开发过程凭证） |
-| 17 | `docs/screenshots/17-qoder-workbench.png` | Qoder 工作台会话记录（无关个人会话已模糊） |
-| 18 | `docs/screenshots/18-qoder-workbench-01.png` | Qoder 工作台过程记录 1/8 |
-| 19 | `docs/screenshots/19-qoder-workbench-02.png` | Qoder 工作台过程记录 2/8 |
-| 20 | `docs/screenshots/20-qoder-workbench-03.png` | Qoder 工作台过程记录 3/8 |
-| 21 | `docs/screenshots/21-qoder-workbench-04.png` | Qoder 工作台过程记录 4/8 |
-| 22 | `docs/screenshots/22-qoder-workbench-05.png` | Qoder 工作台过程记录 5/8 |
-| 23 | `docs/screenshots/23-qoder-workbench-06.png` | Qoder 工作台过程记录 6/8 |
-| 24 | `docs/screenshots/24-qoder-workbench-07.png` | Qoder 工作台过程记录 7/8 |
-| 25 | `docs/screenshots/25-qoder-workbench-08.png` | Qoder 工作台过程记录 8/8 |
 
-补充说明：18–25 是从 Qoder 会话按开发过程滚动截取的 8 张记录，只保留本项目会话区域；如需控制在 10 张以内，可优先选 18、19、21、23、25。
+> Qoder 工作台过程截图由参赛人自截，建议保存到 `docs/screenshots/`，命名从 `17-qoder-workbench-01.png` 起（建议 6–8 张）；发帖时与 01–16 一并上传。
+
 
 ## 八、发布前检查
 
