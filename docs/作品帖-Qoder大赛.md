@@ -153,7 +153,7 @@ Qoder 在本地做了这些验证：
 | 11 | `docs/screenshots/11-print-a4.png` | A4 打印研学卡 |
 | 12 | `docs/screenshots/12-deployed-home.png` | Qoder Sites 公网部署页 |
 | 13 | `docs/screenshots/13-service-desktop.png` | 服务页：地址、电话、购票、地图与推荐 |
-| 14 | `docs/screenshots/14-service-320.png` | 服务页 320px |
+| 14 | `docs/screenshots/14-service-320.png` | 服务页推荐区 320px |
 | 15 | `docs/screenshots/15-guide-map-320.png` | 导览页手绘地图与路线点位 |
 
 ## 八、发布前检查
