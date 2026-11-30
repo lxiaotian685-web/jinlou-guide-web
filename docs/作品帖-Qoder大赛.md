@@ -169,6 +169,16 @@ Qoder 在本地做了这些验证：
 | 15 | `docs/screenshots/15-guide-map-320.png` | 导览页手绘地图与路线点位 |
 | 16 | `docs/screenshots/16-github-commits.png` | GitHub 公开提交记录（开发过程凭证） |
 | 17 | `docs/screenshots/17-qoder-workbench.png` | Qoder 工作台会话记录（无关个人会话已模糊） |
+| 18 | `docs/screenshots/18-qoder-workbench-01.png` | Qoder 工作台过程记录 1/8 |
+| 19 | `docs/screenshots/19-qoder-workbench-02.png` | Qoder 工作台过程记录 2/8 |
+| 20 | `docs/screenshots/20-qoder-workbench-03.png` | Qoder 工作台过程记录 3/8 |
+| 21 | `docs/screenshots/21-qoder-workbench-04.png` | Qoder 工作台过程记录 4/8 |
+| 22 | `docs/screenshots/22-qoder-workbench-05.png` | Qoder 工作台过程记录 5/8 |
+| 23 | `docs/screenshots/23-qoder-workbench-06.png` | Qoder 工作台过程记录 6/8 |
+| 24 | `docs/screenshots/24-qoder-workbench-07.png` | Qoder 工作台过程记录 7/8 |
+| 25 | `docs/screenshots/25-qoder-workbench-08.png` | Qoder 工作台过程记录 8/8 |
+
+补充说明：18–25 是从 Qoder 会话按开发过程滚动截取的 8 张记录，只保留本项目会话区域；如需控制在 10 张以内，可优先选 18、19、21、23、25。
 
 ## 八、发布前检查
 
