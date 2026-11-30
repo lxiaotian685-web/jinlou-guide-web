@@ -70,8 +70,9 @@ function renderRoutes() {
           </ol>
           <div class="actions">
             <button class="btn small" type="button" data-select="${escapeHtml(route.id)}">${selected ? "已选为我的路线" : "选为我的路线"}</button>
+            ${selected ? `<a class="btn small ghost" href="guide.html?route=${escapeHtml(route.id)}#map">去导览图看路线</a>` : ""}
           </div>
-          ${selected ? `<div class="selected-note">已保存。去“观察与成果”完成题目，研学卡会显示这条路线。</div>` : ""}
+          ${selected ? `<div class="selected-note">已保存。点“去导览图看路线”查看对应虚线，或去“观察与成果”完成题目。</div>` : ""}
           <p class="onsite-note">${escapeHtml(route.passageNotice)}</p>
         </div>
       </article>
@@ -83,8 +84,19 @@ function renderRoutes() {
 
 function updateCurrent() {
   const el = document.getElementById("current-route");
+  const hint = document.getElementById("route-hint");
+  const actions = document.getElementById("route-current-actions");
+  const link = document.getElementById("route-guide-link");
   const route = data.routes.find((item) => item.id === state.routeId);
   el.textContent = route ? `${route.name}（可随时更换）` : "还没有选择路线";
+  if (route) {
+    if (hint) hint.textContent = `已选择「${route.name}」，点下方按钮去导览图查看对应路线。`;
+    if (actions) actions.hidden = false;
+    if (link) link.href = `guide.html?route=${encodeURIComponent(route.id)}#map`;
+  } else {
+    if (hint) hint.textContent = "选择路线后，去导览页的手绘地图查看对应路线虚线。";
+    if (actions) actions.hidden = true;
+  }
 }
 
 function selectRoute(routeId) {

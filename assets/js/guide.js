@@ -168,7 +168,10 @@ function initMap(data) {
   const legendRoute = document.getElementById("map-legend-route");
   if (!frame || !options || !svg || !layer) return null;
 
-  let displayRouteId = loadSessionRoute();
+  const queryRouteId = new URLSearchParams(location.search).get("route");
+  let displayRouteId = queryRouteId || loadSessionRoute();
+  if (queryRouteId) saveSessionRoute(queryRouteId);
+  if (displayRouteId && !data.routes.some((route) => route.id === displayRouteId)) displayRouteId = null;
   const basePins = [...frame.querySelectorAll(".map-pin")];
   const spotForSite = (siteNumber) => data.spots.find((spot) => spot.id === SITE_TO_SPOT[siteNumber]) || null;
 
@@ -221,6 +224,11 @@ function initMap(data) {
     if (!button) return;
     displayRouteId = button.dataset.route || null;
     saveSessionRoute(displayRouteId);
+    if (!displayRouteId) {
+      const url = new URL(location.href);
+      url.searchParams.delete("route");
+      history.replaceState(null, "", url);
+    }
     render();
   });
 
