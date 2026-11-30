@@ -1,4 +1,4 @@
-# 〖Hack4Good〗金漆木雕手记
+# 【Hack4Good】金漆木雕手记
 
 > 作品帖草稿。发布到天池赛题页论坛前，把“待填写”项换成你的真实信息；正文可直接用，截图从 `docs/screenshots/` 上传。
 
@@ -6,9 +6,11 @@
 
 https://bijiang-jinlou-notes-yjvpd90bgny.qoder.zone
 
+- 参赛赛道：Hack4Good 技术向善
 - 访问权限：public，匿名可打开
 - 作品形式：多页网页（HTML / CSS / 原生 JavaScript + Qoder Sites 后端函数），移动优先，无需登录；DeepSeek 与景区 CloudBase 后台由服务端代理
 - 源码仓库：https://github.com/lxiaotian685-web/jinlou-guide-web
+- 原创声明：本作品为本人在本届大赛期间使用 Qoder 开发并部署，未抄袭或搬运他人作品。
 
 ## 一、自我介绍
 
@@ -145,23 +147,23 @@ Qoder 在本地做了这些验证：
 | 03 | `docs/screenshots/03-guide-desktop.png` | 导览页手绘地图与时间线 |
 | 04 | `docs/screenshots/04-guide-320.png` | 导览页 320px |
 | 05 | `docs/screenshots/05-spot-320.png` | 金楼资料卡、细节图与事实出处 |
-| 06 | `docs/screenshots/06-routes-desktop.png` | 三条资料参考路线 |
+| 06 | `docs/screenshots/06-routes-desktop.png` | 路线选择与导览图入口 |
 | 07 | `docs/screenshots/07-qa-desktop.png` | 溯源问答 |
 | 08 | `docs/screenshots/08-qa-answer-320.png` | 问答答案与出处 |
 | 09 | `docs/screenshots/09-explore-desktop.png` | 观察与成果 |
 | 10 | `docs/screenshots/10-task-320.png` | 观察题与“未到现场”选项 |
 | 11 | `docs/screenshots/11-print-a4.png` | A4 打印研学卡 |
 | 12 | `docs/screenshots/12-deployed-home.png` | Qoder Sites 公网部署页 |
-| 13 | `docs/screenshots/13-service-desktop.png` | 服务页：地址、电话、购票、地图与推荐 |
+| 13 | `docs/screenshots/13-service-desktop.png` | 服务页：地址、电话、购票与推荐 |
 | 14 | `docs/screenshots/14-service-320.png` | 服务页推荐区 320px |
 | 15 | `docs/screenshots/15-guide-map-320.png` | 导览页手绘地图与路线点位 |
 
 ## 八、发布前检查
 
-- [ ] 天池报名、实名认证、学生认证已完成
+- [ ] 天池赛题页报名/组队、实名认证、阿里云大学生认证已完成
 - [ ] 如官方要求，已通过私密入口提供 Qoder 账号信息（不写入公开帖）
 - [ ] 作品链接 public，无痕窗口可打开
 - [ ] 帖子已包含自我介绍、作品、缘由、五步用法、Qoder 开发部署过程
 - [ ] 截图已上传，未出现本地路径、token、后台账号
-- [ ] 作品帖标题使用 `〖Hack4Good〗金漆木雕手记`
+- [ ] 作品帖标题使用 `【Hack4Good】金漆木雕手记`
 - [ ] 11 月 30 日 18:00 前发布
