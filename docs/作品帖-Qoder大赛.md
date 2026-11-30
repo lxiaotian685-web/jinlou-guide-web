@@ -7,7 +7,7 @@
 https://bijiang-jinlou-notes-yjvpd90bgny.qoder.zone
 
 - 访问权限：public，匿名可打开
-- 作品形式：多页静态网页（HTML / CSS / 原生 JavaScript），移动优先，无需登录
+- 作品形式：多页网页（HTML / CSS / 原生 JavaScript + Qoder Sites 后端函数），移动优先，无需登录；DeepSeek 与景区 CloudBase 后台由服务端代理
 - 源码仓库：https://github.com/lxiaotian685-web/jinlou-guide-web
 
 ## 一、自我介绍
