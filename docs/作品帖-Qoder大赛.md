@@ -11,6 +11,7 @@ https://bijiang-jinlou-notes-yjvpd90bgny.qoder.zone
 - 访问权限：public，匿名可打开
 - 作品形式：多页网页（HTML / CSS / 原生 JavaScript + Qoder Sites 后端函数），移动优先，无需登录；DeepSeek 与景区 CloudBase 后台由服务端代理
 - 源码仓库：https://github.com/lxiaotian685-web/jinlou-guide-web
+- 提交记录：https://github.com/lxiaotian685-web/jinlou-guide-web/commits/main
 - 原创声明：本作品为本人在本届大赛期间使用 Qoder 开发并部署，未抄袭或搬运他人作品。
 
 ## 一、自我介绍
@@ -164,6 +165,7 @@ Qoder 在本地做了这些验证：
 | 13 | `docs/screenshots/13-service-desktop.png` | 服务页：地址、电话、购票与推荐 |
 | 14 | `docs/screenshots/14-service-320.png` | 服务页推荐区 320px |
 | 15 | `docs/screenshots/15-guide-map-320.png` | 导览页手绘地图与路线点位 |
+| 16 | `docs/screenshots/16-github-commits.png` | GitHub 公开提交记录（开发过程凭证） |
 
 ## 八、发布前检查
 
