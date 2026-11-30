@@ -138,6 +138,15 @@ Qoder 在本地做了这些验证：
 - 导览页 6 个资料点、12 个音频控件、5 个折叠音频区、无破图；
 - 服务页电话、购票入口、推荐区与景区后台入口可打开；后台不可用时导览页回退本地素材。
 
+### Qoder 过程截图（发布时按顺序插入）
+
+1. **方案拆解**：先把项目目标、页面结构、资料边界和五步研学流程整理成任务清单，并核对景区公开来源。
+2. **材料接入与初版**：把景区图片、讲解词和音频整理压缩后交给 Qoder，生成第一版档案风首页与导览结构。
+3. **GitHub CLI 建库**：让 Qoder 检查并登录 GitHub CLI，建立公开仓库、推送代码，后续每次修改都有提交记录。
+4. **服务与地图补齐**：对照完整小程序仓库，让 Qoder 补齐服务页、手绘地图、周边推荐和景区合作表述。
+5. **日常修 Bug**：首页轮播不能手动切换，交给 Qoder 改成圆点、箭头和手机滑动，同时保留自动播放。
+6. **接入 DeepSeek**：把 DeepSeek API 接到站点后端，补上本地资料优先、未命中再调用 AI 的问答，并修复路线显示问题。
+
 ## 六、资料与边界
 
 - 金楼、职方第、泥楼、亦渔遗塾：顺德区博物馆集群云服务平台条目。
@@ -166,8 +175,12 @@ Qoder 在本地做了这些验证：
 | 14 | `docs/screenshots/14-service-320.png` | 服务页推荐区 320px |
 | 15 | `docs/screenshots/15-guide-map-320.png` | 导览页手绘地图与路线点位 |
 | 16 | `docs/screenshots/16-github-commits.png` | GitHub 公开提交记录（开发过程凭证） |
-
-> Qoder 工作台过程截图由参赛人自截，建议保存到 `docs/screenshots/`，命名从 `17-qoder-workbench-01.png` 起（建议 6–8 张）；发帖时与 01–16 一并上传。
+| 17 | `docs/screenshots/17-qoder-plan.png` | Qoder 过程 1：方案拆解 |
+| 18 | `docs/screenshots/18-qoder-materials.png` | Qoder 过程 2：材料接入与初版 |
+| 19 | `docs/screenshots/19-qoder-github-cli.png` | Qoder 过程 3：GitHub CLI 建库 |
+| 20 | `docs/screenshots/20-qoder-service-map.png` | Qoder 过程 4：服务页与地图 |
+| 21 | `docs/screenshots/21-qoder-carousel-fix.png` | Qoder 过程 5：修复轮播 |
+| 22 | `docs/screenshots/22-qoder-deepseek-api.png` | Qoder 过程 6：接入 DeepSeek 与修路线 |
 
 
 ## 八、发布前检查
