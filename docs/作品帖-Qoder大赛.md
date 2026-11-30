@@ -110,7 +110,7 @@ Qoder 又从完整小程序仓库读取了服务配置、购票入口、电话�
 
 **景区内容后台接入**
 
-站点不是另建一套后台，而是复用景区已有的 CloudBase 内容管理后台，工作人员继续用原管理口令。Qoder 新增一个 Edge Function 作为服务端代理：函数内匿名读取 CloudBase 的 `bijiang-api`，拉取景点名称/简介/封面、三语音频和首页轮播，并解析云文件临时地址；浏览器不直接接触 CloudBase，也不依赖额外的域名白名单。读取结果缓存 30 秒，接口失败自动回退本地素材。后台入口放在服务页“服务边界”下方（`https://forgepilot.xiaotianworks.cn/cloud-admin/index.html`，比赛演示口令：________；赛后请更换）。
+站点不是另建一套后台，而是复用景区已有的 CloudBase 内容管理后台，工作人员继续用原管理口令。Qoder 新增一个 Edge Function 作为服务端代理：函数内匿名读取 CloudBase 的 `bijiang-api`，拉取景点名称/简介/封面、三语音频和首页轮播，并解析云文件临时地址；浏览器不直接接触 CloudBase，也不依赖额外的域名白名单。读取结果缓存 30 秒，接口失败自动回退本地素材。后台入口放在服务页“服务边界”下方（`https://forgepilot.xiaotianworks.cn/cloud-admin/index.html`）。后台仅供景区工作人员使用，公开帖不展示管理口令，防止泄露。后台管理界面截图见 23–26（总览、首页内容、讲解音频、周边推荐），截图不含账号口令。
 
 已接入范围：首页轮播（取后台前 4 张）、六处景点的名称/简介/封面、三语讲解音频与讲解稿；已验证后台景点名/简介与三语音频能在网页读取和播放。后台的“周边推荐”目前仍显示“待接入”占位数据，所以服务页的 3+3 推荐卡片先使用本地示意内容，等后台录入真实商家后再切换到推荐位接口。
 
@@ -181,6 +181,10 @@ Qoder 在本地做了这些验证：
 | 20 | `docs/screenshots/20-qoder-service-map.png` | Qoder 过程 4：服务页与地图 |
 | 21 | `docs/screenshots/21-qoder-carousel-fix.png` | Qoder 过程 5：修复轮播 |
 | 22 | `docs/screenshots/22-qoder-deepseek-api.png` | Qoder 过程 6：接入 DeepSeek 与修路线 |
+| 23 | `docs/screenshots/23-admin-overview.png` | 景区后台总览 |
+| 24 | `docs/screenshots/24-admin-home.png` | 景区后台：首页内容 |
+| 25 | `docs/screenshots/25-admin-audio.png` | 景区后台：讲解与音频 |
+| 26 | `docs/screenshots/26-admin-recommendations.png` | 景区后台：周边推荐 |
 
 
 ## 八、发布前检查
